@@ -15,6 +15,18 @@ This project connects your own cloud platform to Huidu controllers using Huidu's
 - **Remote management:** update content, adjust brightness, turn screens on or off, and monitor device health without visiting the site.
 - **Reliable playback:** screens keep playing their schedule even if the network goes down.
 
+
+## Project Structure
+
+```
+|- docs/                // Conatins architecture explanation, diagrams and other related documentations. 
+|- main/                // Implementation files 
+|- include/             // Header files
+|- platformio.ini       // Platform io configuration file
+|- README.md            // Project documentation
+
+```
+
 ## What's in the project?
 
 - A cloud platform for uploading media, scheduling, and managing screens. The platform build will be a separate repo. Link to it will be added here later.
