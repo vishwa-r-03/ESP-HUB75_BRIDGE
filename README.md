@@ -20,8 +20,8 @@ This project connects your own cloud platform to Huidu controllers using Huidu's
 
 ```
 |- docs/                // Conatins architecture explanation, diagrams and other related documentations. 
-|- main/                // Implementation files 
-|- include/             // Header files
+|- src/                 // contains all the project files separated into folders which includes header and
+|                          implementation for easy debugging and modularity.
 |- platformio.ini       // Platform io configuration file
 |- README.md            // Project documentation
 
