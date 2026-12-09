@@ -14,3 +14,4 @@ certs/*.key
 certs/*.pem
 *.secret
 .env
+src/main.c
