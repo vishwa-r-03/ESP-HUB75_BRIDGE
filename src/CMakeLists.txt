@@ -3,6 +3,7 @@
 idf_component_register(
     SRCS
         "main.c"
+        "common/app_errors.c"
     INCLUDE_DIRS
         "."
     PRIV_REQUIRES
