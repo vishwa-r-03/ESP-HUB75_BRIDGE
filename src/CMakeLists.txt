@@ -5,6 +5,8 @@ idf_component_register(
         "main.c"
         "common/app_errors.c"
         "config_store/config_store.c"
+        "time_svc/time_svc.c"
+        "time_svc/rtc_ds3231.c"
     INCLUDE_DIRS
         "."
     PRIV_REQUIRES
@@ -12,4 +14,7 @@ idf_component_register(
         nvs_flash
         esp_event
         esp_netif
+        esp_timer
+        esp_driver_i2c
+        lwip
 )
