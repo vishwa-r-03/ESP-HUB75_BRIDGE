@@ -33,7 +33,9 @@
 #error "No build environment: define APP_ENV_DEV or APP_ENV_PROD in platformio.ini"
 #endif
 
-/* ---- 3. Controller link (ARCHITECTURE 4.2, 6.1) ------------------ */
+/* ---- 3. Controller link (see ARCHITECTURE 4.2, 6.1) -------------- */
+/* Defaults for the PRIVATE-LINK topology (production). In shared-LAN mode
+ * (bench) the controller address comes from stored configuration. */
 #define CTRL_LOCAL_IP_STR       "10.10.10.1"      /* agent side */
 #define CTRL_REMOTE_IP_STR      "10.10.10.2"      /* Huidu controller */
 #define CTRL_NETMASK_STR        "255.255.255.252" /* /30 */
@@ -149,4 +151,20 @@
 #define MANIFEST_MAX_BYTES              (256 * 1024)
 #define PROGRAMS_MAX_COUNT              128     /* TODO: revisit after Phase 0 (Q11) */
 #define EXECUTED_CMDS_RING_SIZE         32
+
+/* ---- 12. Time (time_svc) ------------------------------------------ */
+/* Optional hardware RTC (DS3231 on the RTC_* pins in board_pins.h).
+ * Override from platformio.ini with -DAPP_ENABLE_RTC=1 once one is fitted. */
+#ifndef APP_ENABLE_RTC
+#define APP_ENABLE_RTC                  0
+#endif
+
+/* Any clock reading before this is treated as "not set". 2026-01-01 UTC.
+ * Raise it when you cut a release. */
+#define TIME_MIN_VALID_EPOCH            1767225600LL
+
+#define NTP_SERVER_1                    "pool.ntp.org"
+#define NTP_SERVER_2                    "time.google.com"
+#define NTP_SERVER_3                    "time.cloudflare.com"
+#define NTP_SYNC_INTERVAL_S             3600    /* SNTP minimum is 15 */
 
