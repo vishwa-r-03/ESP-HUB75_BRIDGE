@@ -8,6 +8,7 @@ idf_component_register(
         "time_svc/time_svc.c"
         "time_svc/rtc_ds3231.c"
         "net_mgr/net_mgr.c"
+        "ctrl_adapter/ctrl_adapter.c"
     INCLUDE_DIRS
         "."
     PRIV_REQUIRES
@@ -20,5 +21,8 @@ idf_component_register(
         esp_driver_spi
         esp_driver_gpio
         esp_eth
+        esp_http_client
+        json
+        mbedtls
         lwip
 )
