@@ -48,6 +48,7 @@
     /* ---- network ---- */                                                                       \
     X(APP_ERR_NET_NO_UPLINK,       APP_ERR_BLK_NET + 1,    "No internet uplink is up")                     \
     X(APP_ERR_NET_CTRL_LINK_DOWN,  APP_ERR_BLK_NET + 2,    "Link to the controller is down")               \
+    X(APP_ERR_NET_ETH_INIT,        APP_ERR_BLK_NET + 3,    "Ethernet chip did not respond (wrong board or wiring)") \
     /* ---- cloud ---- */                                                                         \
     X(APP_ERR_CLOUD_UNREACHABLE,   APP_ERR_BLK_CLOUD + 1,  "Could not connect to the cloud")               \
     X(APP_ERR_CLOUD_AUTH,          APP_ERR_BLK_CLOUD + 2,  "Cloud rejected device credentials (401/403)")  \
