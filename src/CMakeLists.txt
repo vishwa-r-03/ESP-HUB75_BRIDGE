@@ -7,6 +7,7 @@ idf_component_register(
         "config_store/config_store.c"
         "time_svc/time_svc.c"
         "time_svc/rtc_ds3231.c"
+        "net_mgr/net_mgr.c"
     INCLUDE_DIRS
         "."
     PRIV_REQUIRES
@@ -16,5 +17,8 @@ idf_component_register(
         esp_netif
         esp_timer
         esp_driver_i2c
+        esp_driver_spi
+        esp_driver_gpio
+        esp_eth
         lwip
 )
