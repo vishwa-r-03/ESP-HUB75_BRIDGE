@@ -504,6 +504,10 @@ class Handler(BaseHTTPRequestHandler):
         body = self.rfile.read(length) if length else b""
         path = urlparse(self.path).path
 
+        if path.startswith("/_mock/"):
+            self.mock_endpoint(verb, path)
+            return
+
         with st.lock:
             st.requests += 1
             n = st.requests
