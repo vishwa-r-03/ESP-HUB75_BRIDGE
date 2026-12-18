@@ -9,6 +9,7 @@ idf_component_register(
         "time_svc/rtc_ds3231.c"
         "net_mgr/net_mgr.c"
         "ctrl_adapter/ctrl_adapter.c"
+        "verify/verify.c"
     INCLUDE_DIRS
         "."
     PRIV_REQUIRES
