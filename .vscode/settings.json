@@ -1,4 +1,5 @@
 {
     "idf.currentSetup": "C:\\Users\\vishw\\esp\\v5.5.2\\esp-idf",
-    "idf.port": "COM3"
+    "idf.port": "COM3",
+    "python-envs.defaultEnvManager": "ms-python.python:system"
 }
