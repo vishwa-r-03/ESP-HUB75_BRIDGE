@@ -16,3 +16,8 @@ certs/*.pem
 .env
 *src/main.c
 src/config_store/dev_defaults.h
+
+tools/keys/
+src/verify/verify_keys_dev.h
+src/verify/verify_testvec_dev.h
+.venv/
