@@ -1,5 +1,4 @@
-#ifndef APP_TYPES_H
-#define APP_TYPES_H
+#pragma once
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -162,10 +161,10 @@ typedef struct {
 /*
  * A fully parsed manifest.
  *
- * OWNERSHIP: every pointer below is heap memory (PSRAM) owned by this
- * struct. The arrays and the cJSON pointers all point INTO `root`, so they
- * are only valid while the manifest exists. One free function releases all
- * of it (it will live in the verify module).
+ * OWNERSHIP: the arrays and the raw copy are heap memory (PSRAM) owned by this
+ * struct. The cJSON pointers (programs[i].json, device_schedule) point INTO
+ * `root`, so they are only valid while the manifest exists. One function,
+ * manifest_free() (verify module), releases all of it.
  */
 typedef struct {
     app_manifest_meta_t     meta;
@@ -176,8 +175,10 @@ typedef struct {
     app_program_t          *programs;
     size_t                  program_count;
 
-    struct cJSON           *schedule_luminance;   /* device_schedule.luminance */
-    struct cJSON           *schedule_screen;      /* device_schedule.screen    */
+    /* The complete "device_schedule" object, or NULL when the manifest has
+     * none (meaning: do not touch the controller's scheduled tasks).
+     * setScheduledTask replaces ALL tasks, so it is always sent whole. */
+    struct cJSON           *device_schedule;
 
     app_command_t          *commands;
     size_t                  command_count;
@@ -185,8 +186,9 @@ typedef struct {
     bool                    has_firmware;
     app_firmware_target_t   firmware;
 
-    /* SHA-256 over the programs + device_schedule payload; used to decide
-     * "nothing changed, do not write to the controller" (ARCHITECTURE 6.4). */
+    /* SHA-256 over the programs + device_schedule payload (URLs excluded);
+     * used to decide "nothing changed, do not write to the controller"
+     * (ARCHITECTURE 6.4). */
     uint8_t                 payload_hash[APP_SHA256_BIN_LEN];
 
     char                   *raw;        /* exact bytes received (signed data) */
@@ -283,4 +285,3 @@ typedef struct {
     char                payload[APP_EVENT_PAYLOAD_MAX_LEN + 1];
 } app_event_t;
 
-#endif /* APP_TYPES_H */
